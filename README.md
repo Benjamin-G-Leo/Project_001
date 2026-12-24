@@ -1,52 +1,86 @@
-# LPP Solver - Linear Programming Problem Solver
+<div align="center">
 
-A web-based tool for solving Linear Programming Problems (LPP) using the **Simplex Method** with Two-Phase optimization.
+# LPP Solver
 
-## 🔗 Live Web App
+**Solve two-variable linear programming problems in your browser,<br>and see the answer on a graph.**
 
-**Local development:** [http://127.0.0.1:5500/index.html](http://127.0.0.1:5500/index.html)
+![JavaScript](https://img.shields.io/badge/JavaScript-no_build_step-F7DF1E?logo=javascript&logoColor=black)
+![Method](https://img.shields.io/badge/Method-Two--Phase_Simplex-1D7AFC)
+![Chart.js](https://img.shields.io/badge/Chart.js-FF6384?logo=chartdotjs&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/License-MIT-22A06B)](LICENSE)
 
-**Online:** [https://benjamin-g-leo.github.io/Project_001/](https://benjamin-g-leo.github.io/Project_001/)
+[**Open the solver**](https://benjamin-g-leo.github.io/Project_001/) · [**Try an example**](#try-an-example) · [**How it works**](#how-it-works) · [**Run it**](#run-it)
 
-Or open directly: `index.html` in any modern browser
+<a href="https://benjamin-g-leo.github.io/Project_001/"><img src="docs/screenshots/solution.jpg" width="820" alt="A solved problem: X = 2, Y = 6, Z = 36, with the feasible region shaded and the best point marked"></a>
 
-## How It Works
+</div>
 
-### Problem Support
-- **Objective**: Maximize or minimize `Z = c1·X + c2·Y`
-- **Constraints**: Up to 6 linear constraints with `<=`, `>=`, or `=` operators
-- **Variables**: Supports 2 decision variables (X, Y) — ideal for educational visualization
+---
 
-### Algorithm: Two-Phase Simplex Method
-The solver uses the **Two-Phase Simplex Method** to handle all constraint types:
+## About
 
-1. **Phase 1**: Finds a feasible starting solution by minimizing the sum of artificial variables. If the optimal value is non-zero, the problem is **infeasible**.
+Linear programming finds the best way to share limited resources, such as how much of two products to make with the time
+and material you have. This tool takes the goal and the limits, finds the best answer and draws it.
 
-2. **Phase 2**: Uses the feasible solution from Phase 1 as the starting point, replaces the objective row with the actual objective function, and continues pivoting until the optimal solution is found.
+- **Maximise or minimise** `Z = c₁X + c₂Y`
+- **Any mix of constraints:** `≤`, `≥` and `=`
+- **Tells you when there's no answer,** either because the limits conflict (*infeasible*) or because the goal can grow
+  forever (*unbounded*)
+- **Shows its result:** the feasible region is shaded and the best point is marked
 
-### Key Features
-- **Handles `>=` constraints**: Introduces surplus and artificial variables
-- **Handles `=` constraints**: Introduces artificial variables
-- **Detects infeasibility**: When artificial variables remain in the optimal Phase 1 solution
-- **Detects unboundedness**: When no pivot column ratio can be selected
-- **Graphical output**: Plots the feasible region and highlights the optimal point
+## Try an example
 
-### File Structure
-| File | Description |
-|------|-------------|
-| `index.html` | Main web app with simplex solver, UI, and plotting |
-| `test_simplex.js` | Test suite for the simplex solver (5 test cases) |
-| `todo.md` | Development progress notes |
-| `LICENSE` | License file |
+Maximise `Z = 3X + 5Y`, subject to:
 
-### Usage
-1. Enter coefficients for the objective function (c₁, c₂)
-2. Select Maximize or Minimize
-3. Add constraints (up to 6) with coefficients and operators
-4. Click "Solve LPP"
-5. View the solution (X, Y, Z values) and the graphical plot
+| X | Y | | Limit |
+|---|---|---|---|
+| 1 | 0 | ≤ | 4 |
+| 0 | 2 | ≤ | 12 |
+| 3 | 2 | ≤ | 18 |
 
-### Running Tests
-```bash
-node test_simplex.js
+Enter the numbers, using **Add Constraint** for each new row, then click **Solve LPP**. The answer is
+**X = 2, Y = 6, Z = 36**, as in the screenshot above.
+
+## How it works
+
+```mermaid
+flowchart LR
+  A["Goal and<br/>constraints"] --> B["Phase 1<br/>find a valid start"]
+  B -->|"none exists"| X["Infeasible"]
+  B --> C["Phase 2<br/>improve step by step"]
+  C -->|"no limit"| U["Unbounded"]
+  C --> D["Best X, Y, Z<br/>and graph"]
 ```
+
+It uses the **Two-Phase Simplex Method**. `≥` and `=` constraints have no obvious starting point, so Phase 1 adds
+temporary "artificial" variables and drives them to zero. If it can't, the problem has no solution. Phase 2 then moves from
+corner to corner until the goal can't improve.
+
+**Limits:** two variables, X and Y, both zero or more.
+
+## Run it
+
+```bash
+git clone https://github.com/Benjamin-G-Leo/Project_001.git
+cd Project_001
+open index.html
+```
+
+`open` is for macOS; on other systems, double-click `index.html`. There's nothing to install, but Tailwind CSS and Chart.js
+load from the internet.
+
+**Tests** (needs Node.js): `node test_simplex.js` runs five solver checks.
+
+| File | What's there |
+|---|---|
+| [`index.html`](index.html) | The page, the solver and the graph |
+| [`test_simplex.js`](test_simplex.js) | The tests. They use their own copy of the solver, so change both together. |
+| [`todo.md`](todo.md) | The original build plan |
+
+## License
+
+[MIT](LICENSE)
+
+---
+
+<sub>Built by [Ben Gary Leo](https://github.com/Benjamin-G-Leo) · [More projects](https://personal-website-ben-c6ea.vercel.app)</sub>
