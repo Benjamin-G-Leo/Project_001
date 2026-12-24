@@ -9,7 +9,7 @@
 ![JavaScript](https://img.shields.io/badge/JavaScript-no_build_step-F7DF1E?logo=javascript&logoColor=black)
 ![Method](https://img.shields.io/badge/Method-Two--Phase_Simplex-1D7AFC)
 ![Chart.js](https://img.shields.io/badge/Chart.js-FF6384?logo=chartdotjs&logoColor=white)
-[![License: MIT](https://img.shields.io/badge/License-MIT-22A06B)](LICENSE)
+[![License: all rights reserved](https://img.shields.io/badge/License-All_rights_reserved-6B7280)](LICENSE)
 
 [**Open the solver**](https://benjamin-g-leo.github.io/Project_001/) · [**Try an example**](#try-an-example) · [**How it works**](#how-it-works) · [**The logic**](#the-logic) · [**Run it**](#run-it)
 
@@ -112,7 +112,8 @@ load from the internet.
 
 ## License
 
-[MIT](LICENSE)
+**All rights reserved.** You're welcome to read the code, but you may not copy, reuse, modify or deploy it without written
+permission. See [LICENSE](LICENSE).
 
 ---
 
